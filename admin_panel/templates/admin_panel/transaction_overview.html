@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction Overview</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #000;
+            color: #0f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Container */
+        .container {
+            padding: 20px;
+            margin: auto;
+            max-width: 1200px;
+        }
+
+        /* Header */
+        header {
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            color: #0f0;
+            border-bottom: 2px solid #0f0;
+            padding-bottom: 10px;
+            text-shadow: 0 0 5px #0f0;
+        }
+
+        header .back-link {
+            color: #0f0;
+            text-decoration: none;
+            font-size: 1.1em;
+        }
+
+        header .back-link:hover {
+            color: #0ff;
+            text-shadow: 0 0 5px #0ff;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table th, table td {
+            padding: 12px 10px;
+            border: 1px solid #333;
+            text-align: left;
+        }
+
+        table thead {
+            background-color: #111;
+            color: #0f0;
+        }
+
+        table tbody tr:nth-child(even) {
+            background-color: #151515;
+        }
+
+        table tbody tr:hover {
+            background-color: #222;
+        }
+
+        table th {
+            background-color: #0f0;
+            color: #000;
+            font-weight: bold;
+        }
+
+        /* Amount Styling */
+        .credit {
+            color: #0f0;
+            font-weight: bold;
+        }
+        .debit {
+            color: #f00;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 767px) {
+            table {
+                font-size: 0.85em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Transaction Overview</h1>
+            <a href="{% url 'admin_dashboard' %}" class="back-link">&larr; Back to Dashboard</a>
+        </header>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>Account Number</th>
+                    <th>Details</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Date & Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for transaction in transactions %}
+                <tr>
+                    <td><code>{{ transaction.user_profile_id }}</code></td>
+                    <td>{{ transaction.recipient_account_number }}</td>
+                    <td>{{ transaction.details }}</td>
+                    <td>{{ transaction.transaction_type }}</td>
+                    <td class="{% if transaction.transaction_type == 'Credit' %}credit{% else %}debit{% endif %}">
+                        Rs {{ transaction.amount }}
+                    </td>
+                    <td><span style="color:#0ff;">{{ transaction.timestamp }}</span></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6">No transactions found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

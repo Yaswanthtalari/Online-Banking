@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-sm border-0">
+        <div class="card-header text-center bg-light">
+            <h3 class="mb-0 fw-semibold">📊 Transaction Overview</h3>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table align-middle table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Txn ID</th>
+                            <th>User</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for transaction in transactions %}
+                        <tr>
+                            <td class="fw-semibold">#{{ transaction.id }}</td>
+                            <td>{{ transaction.user.username }}</td>
+                            <td>
+                                {% if transaction.get_type_display == "Credit" %}
+                                    <span class="badge bg-success">Credit</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Debit</span>
+                                {% endif %}
+                            </td>
+                            <td class="fw-bold text-primary">₹ {{ transaction.amount }}</td>
+                            <td>
+                                {% if transaction.get_status_display == "Completed" %}
+                                    <span class="badge bg-success">Completed</span>
+                                {% elif transaction.get_status_display == "Pending" %}
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Failed</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ transaction.date|date:"M d, Y H:i" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-3">
+                                No transactions found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
